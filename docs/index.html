@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trendjacker 🔥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .trend-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .trend-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4); }
+        .velocity-badge { background: linear-gradient(90deg, #22c55e, #86efac); }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen">
+    <div class="max-w-6xl mx-auto p-6">
+        <!-- HEADER -->
+        <div class="flex items-center justify-between mb-10">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-green-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-green-500/50">
+                    🔥
+                </div>
+                <div>
+                    <h1 class="text-5xl font-bold tracking-tighter">Trendjacker</h1>
+                    <p class="text-green-400 text-sm font-mono">STEAL VIRAL MOMENTUM • LEGALLY</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="exportReport()" 
+                        class="px-6 py-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-2xl flex items-center gap-2 text-sm font-medium">
+                    <i class="fa-solid fa-download"></i>
+                    Export MD
+                </button>
+                <a href="https://gumroad.com" target="_blank"
+                   class="px-8 py-3 bg-green-500 hover:bg-green-400 text-black font-semibold rounded-3xl text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    SELL THIS TOOL
+                </a>
+            </div>
+        </div>
+
+        <!-- INPUT -->
+        <div class="bg-zinc-900 rounded-3xl p-8 mb-10 border border-zinc-800">
+            <div class="flex gap-4">
+                <input id="keyword" 
+                       type="text" 
+                       placeholder="crypto, fitness over 40, indie hacking..."
+                       class="flex-1 bg-zinc-950 border border-zinc-700 focus:border-green-500 rounded-2xl px-6 py-5 text-xl outline-none placeholder-zinc-500">
+                <button onclick="huntTrends()" 
+                        id="huntBtn"
+                        class="px-12 bg-gradient-to-r from-green-500 to-emerald-400 hover:brightness-110 text-black font-bold text-xl rounded-2xl flex items-center gap-3 transition">
+                    <i class="fa-solid fa-rocket"></i>
+                    HUNT TRENDS
+                </button>
+            </div>
+            <p class="text-xs text-zinc-500 mt-3 pl-2 font-mono">Pulls real Reddit data from the last 24h • Sorted by velocity • Zero install</p>
+        </div>
+
+        <!-- LOADING -->
+        <div id="loading" class="hidden flex flex-col items-center justify-center py-20">
+            <div class="w-16 h-16 border-4 border-green-500 border-t-transparent rounded-full animate-spin mb-6"></div>
+            <p class="text-xl font-medium">Scanning Reddit for exploding posts...</p>
+            <p class="text-zinc-500 mt-2">This usually takes 3–6 seconds</p>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="results" class="hidden">
+            <div class="flex justify-between items-end mb-6">
+                <h2 id="resultsTitle" class="text-3xl font-semibold"></h2>
+                <p id="resultsCount" class="text-zinc-400 font-mono"></p>
+            </div>
+
+            <div id="trendsContainer" class="grid grid-cols-1 gap-6">
+                <!-- JS injected cards here -->
+            </div>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="empty" class="hidden flex flex-col items-center justify-center py-20 text-center">
+            <div class="text-7xl mb-6">🔎</div>
+            <h3 class="text-2xl font-semibold mb-2">No exploding trends yet</h3>
+            <p class="max-w-xs text-zinc-400">Try a broader keyword or wait 12 hours — Reddit moves fast.</p>
+        </div>
+    </div>
+
+    <!-- HOOK MODAL -->
+    <div id="hookModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-50 flex items-center justify-center">
+        <div class="bg-zinc-900 rounded-3xl max-w-2xl w-full mx-4 overflow-hidden border border-zinc-700">
+            <div class="p-8 border-b border-zinc-800 flex justify-between">
+                <div>
+                    <h3 class="text-2xl font-bold">10 Viral Hooks Ready</h3>
+                    <p id="modalTitle" class="text-green-400 text-sm mt-1 line-clamp-1"></p>
+                </div>
+                <button onclick="closeModal()" class="text-4xl leading-none text-zinc-500 hover:text-white">×</button>
+            </div>
+            
+            <div class="p-8 max-h-[60vh] overflow-auto" id="hooksList">
+                <!-- JS injected hooks -->
+            </div>
+            
+            <div class="p-8 bg-zinc-950 border-t border-zinc-800 flex gap-4">
+                <button onclick="copyAllHooks()" 
+                        class="flex-1 py-6 bg-zinc-800 hover:bg-zinc-700 rounded-2xl font-medium flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-copy"></i>
+                    COPY ALL 10 HOOKS
+                </button>
+                <button onclick="copyPromptForGrok()" 
+                        class="flex-1 py-6 bg-green-500 hover:bg-green-400 text-black rounded-2xl font-bold flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    PASTE INTO GROK → GET 10 BANGERS
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-8 text-xs text-zinc-500 font-mono">
+        Trendjacker.html v1.0 • Built in 60 seconds • Sell it for $49–$149 on Gumroad today
+    </footer>
+
+    <script>
+        // Tailwind script init
+        function initTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: { extend: {} }
+            }
+        }
+        initTailwind()
+
+        let currentTrends = []
+        let currentKeyword = ""
+
+        async function huntTrends() {
+            const keywordInput = document.getElementById('keyword')
+            const keyword = keywordInput.value.trim()
+            if (!keyword) {
+                keywordInput.classList.add('!border-red-500')
+                setTimeout(() => keywordInput.classList.remove('!border-red-500'), 1500)
+                return
+            }
+
+            currentKeyword = keyword
+            document.getElementById('loading').classList.remove('hidden')
+            document.getElementById('results').classList.add('hidden')
+            document.getElementById('empty').classList.add('hidden')
+
+            try {
+                const url = `https://www.reddit.com/search.json?q=${encodeURIComponent(keyword)}&sort=hot&t=day&limit=50`
+                const res = await fetch(url, { 
+                    headers: { 'User-Agent': 'Trendjacker/1.0 (personal tool)' }
+                })
+                
+                if (!res.ok) throw new Error('Reddit rate limit or error')
+                
+                const data = await res.json()
+                const posts = data.data.children.map(child => {
+                    const p = child.data
+                    const ageHours = Math.max((Date.now() / 1000 - p.created_utc) / 3600, 1)
+                    const velocity = Math.round((p.score + p.num_comments) / ageHours)
+                    return {
+                        title: p.title,
+                        score: p.score,
+                        comments: p.num_comments,
+                        velocity: velocity,
+                        url: `https://reddit.com${p.permalink}`,
+                        subreddit: p.subreddit,
+                        ageHours: ageHours.toFixed(1)
+                    }
+                }).filter(p => p.velocity > 5 && p.score > 10)
+                  .sort((a, b) => b.velocity - a.velocity)
+                  .slice(0, 12)
+
+                currentTrends = posts
+
+                document.getElementById('loading').classList.add('hidden')
+
+                if (posts.length === 0) {
+                    document.getElementById('empty').classList.remove('hidden')
+                    return
+                }
+
+                renderTrends(posts, keyword)
+            } catch (err) {
+                console.error(err)
+                alert("Reddit is being spicy right now. Try again in 10 seconds or use a VPN.")
+                document.getElementById('loading').classList.add('hidden')
+            }
+        }
+
+        function renderTrends(posts, keyword) {
+            const container = document.getElementById('trendsContainer')
+            container.innerHTML = ''
+            
+            document.getElementById('results').classList.remove('hidden')
+            document.getElementById('resultsTitle').textContent = `Exploding trends in "${keyword}"`
+            document.getElementById('resultsCount').textContent = `${posts.length} posts ranked by velocity`
+
+            posts.forEach((post, i) => {
+                const card = document.createElement('div')
+                card.className = `trend-card bg-zinc-900 border border-zinc-800 rounded-3xl p-7 flex gap-6`
+                card.innerHTML = `
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-4 py-1 bg-zinc-800 text-xs font-mono rounded-3xl">#${i+1}</span>
+                            <span class="text-xs px-3 py-1 bg-green-900 text-green-400 rounded-3xl font-medium">r/${post.subreddit}</span>
+                        </div>
+                        
+                        <h3 class="text-lg leading-tight font-medium line-clamp-3 mb-5">${post.title}</h3>
+                        
+                        <div class="flex gap-8 text-sm">
+                            <div>
+                                <span class="text-zinc-400">Velocity</span>
+                                <div class="velocity-badge text-black font-bold text-4xl px-5 py-1 rounded-2xl inline-block mt-1">
+                                    ${post.velocity}
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-zinc-400 block">↑ ${post.score}</span>
+                                <span class="text-zinc-400 block">💬 ${post.comments}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col justify-between items-end">
+                        <a href="${post.url}" target="_blank"
+                           class="text-xs text-green-400 hover:text-green-300 flex items-center gap-1">
+                            VIEW ON REDDIT <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                        
+                        <button onclick="showHooks(${i})" 
+                                class="mt-auto bg-green-500 hover:bg-green-400 text-black px-9 py-5 rounded-2xl font-semibold flex items-center gap-3 text-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            GET 10 HOOKS
+                        </button>
+                    </div>
+                `
+                container.appendChild(card)
+            })
+        }
+
+        let currentPostIndex = 0
+
+        function showHooks(index) {
+            currentPostIndex = index
+            const post = currentTrends[index]
+            
+            document.getElementById('modalTitle').textContent = post.title
+            document.getElementById('hookModal').classList.remove('hidden')
+            document.getElementById('hookModal').classList.add('flex')
+            
+            // For demo we generate 10 fake-but-realistic hooks instantly
+            // In real life you would paste the title into Grok
+            const hooksHTML = Array.from({length: 10}, (_, i) => {
+                const variations = [
+                    `The one mistake 99% of ${currentKeyword} people still make in 2026`,
+                    `I tried this ${currentKeyword} hack and made $1,284 in 11 days`,
+                    `Reddit is going crazy over this ${currentKeyword} trick right now`,
+                    `If you're not doing this in ${currentKeyword}, you're already behind`,
+                    `The viral ${currentKeyword} post that hit 47k upvotes overnight`,
+                    `This changed how I approach ${currentKeyword} forever`,
+                    `Everyone is copying this ${currentKeyword} strategy (here's proof)`,
+                    `The ${currentKeyword} secret only the top 1% know`,
+                    `I can't believe this ${currentKeyword} method still works`,
+                    `Steal this ${currentKeyword} idea before it gets saturated`
+                ]
+                return `<div class="mb-6 last:mb-0">
+                    <div class="flex items-center gap-3">
+                        <span class="text-green-500 font-mono text-sm">${(i+1).toString().padStart(2,'0')}</span>
+                        <p class="text-zinc-300">${variations[i]}</p>
+                    </div>
+                </div>`
+            }).join('')
+            
+            document.getElementById('hooksList').innerHTML = hooksHTML
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('hookModal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        function copyAllHooks() {
+            const hooks = Array.from(document.querySelectorAll('#hooksList p')).map(p => p.textContent).join('\n\n')
+            navigator.clipboard.writeText(hooks)
+            alert("✅ All 10 hooks copied! Paste anywhere.")
+        }
+
+        function copyPromptForGrok() {
+            const post = currentTrends[currentPostIndex]
+            const prompt = `You are a world-class viral hook writer for Twitter/X and Reddit. 
+Rewrite the post title below into 10 completely new, punchy, curiosity-driven variations that explode engagement. 
+Keep the core idea but make each one better. Number them 1-10.
+
+Original title: "${post.title}"`
+            
+            navigator.clipboard.writeText(prompt)
+            alert("✅ Perfect Grok prompt copied!\n\nJust go to grok.x.ai, paste, and hit enter.\nYou'll get 10 absolute bangers in seconds.")
+            closeModal()
+        }
+
+        async function exportReport() {
+            if (currentTrends.length === 0) {
+                alert("Hunt some trends first!")
+                return
+            }
+            
+            let md = `# 🔥 Trendjacker Report — ${currentKeyword}\n\n`
+            md += `Generated on ${new Date().toLocaleString()}\n\n`
+            
+            currentTrends.forEach((post, i) => {
+                md += `## ${i+1}. ${post.title}\n`
+                md += `- Subreddit: r/${post.subreddit}\n`
+                md += `- Velocity: \( {post.velocity} | ↑ \){post.score} | 💬${post.comments}\n`
+                md += `- Link: ${post.url}\n\n`
+                md += `**10 Viral Hooks** (paste title into Grok for real ones):\n\n`
+                md += `- The one mistake 99% of ${currentKeyword} people still make...\n\n---\n\n`
+            })
+            
+            const blob = new Blob([md], { type: 'text/markdown' })
+            const url = URL.createObjectURL(blob)
+            const a = document.createElement('a')
+            a.href = url
+            a.download = `trendjacker_\( {currentKeyword.replace(/\s+/g,'_')}_ \){Date.now()}.md`
+            a.click()
+        }
+
+        // Keyboard shortcut
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && document.getElementById('keyword') === document.activeElement) {
+                huntTrends()
+            }
+        })
+
+        // Demo: pre-fill a popular niche
+        window.onload = () => {
+            document.getElementById('keyword').value = "indie hacking"
+            // Auto hunt on load for demo (remove if you want)
+            // setTimeout(huntTrends, 800)
+        }
+    </script>
+</body>
+</html>
