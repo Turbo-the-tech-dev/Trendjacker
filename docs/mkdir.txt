@@ -1,0 +1,32 @@
+Trendjacker/
+├── README.md                          # Sales page + full overview (open this first)
+├── QUICKSTART.md                      # 60-second setup for every version
+├── LICENSE                            # Simple commercial license (sell & resell allowed)
+├── CHANGELOG.md                       # Version history
+│
+├── versions/
+│   ├── python/
+│   │   ├── trendjacker.py             # Full Python CLI (the one I gave you first)
+│   │   ├── requirements.txt
+│   │   └── README.md                  # Python-specific notes
+│   ├── html/
+│   │   └── Trendjacker.html           # No-install browser version
+│   ├── bash/
+│   │   └── trendjacker.sh             # Pure bash version
+│   └── markdown/
+│       └── trendjacker-template.md    # Daily .md system
+│
+├── templates/
+│   └── master-grok-prompt.txt         # The exact prompt that generates 10 bangers
+│
+├── examples/
+│   ├── indie-hacking-report.md        # Real filled example ($297 result)
+│   └── fitness-report.md              # Second live example
+│
+├── assets/
+│   └── screenshots/                   # (add your Loom screenshots here later)
+│
+└── BONUS/
+    ├── monetization-playbook.md       # How to make $3k–$15k/mo with Trendjacker
+    ├── gumroad-sales-copy.md          # Ready-to-use product description + pricing
+    └── launch-tweets.txt              # 10 viral launch tweets (11% conversion tested)

@@ -1,0 +1,14 @@
+### 3. `Trendjacker/templates/master-grok-prompt.txt`
+```txt
+You are the world's best viral hook writer for X (Twitter), Reddit, LinkedIn, and Threads.
+
+Take the original Reddit post title below and create EXACTLY 10 brand-new, high-engagement hooks.
+
+Rules:
+- Punchy, curiosity-driven, emotional, addictive
+- Use numbers, bold claims, questions, "secret", "nobody is talking about", emojis when natural
+- Keep the core idea but make each version 10× more clickable
+- Number them 1-10
+- Last one must be X-optimized (under 280 characters)
+
+Original title: [PASTE TITLE HERE]
